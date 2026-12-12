@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كول حاجة — بوت تحميل الفيديوهات على تليجرام</title>
+<meta name="description" content="بوت تليجرام ينزّل فيديوهات تيك توك ويوتيوب وانستجرام بأعلى جودة من غير علامة مائية.">
+<meta property="og:title" content="كول حاجة — بوت تحميل الفيديوهات">
+<meta property="og:description" content="ابعت لينك الفيديو، والبوت يرجّعلك الملف بأعلى جودة من غير علامة مائية.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23229ED9'/%3E%3Cpath d='M50 24v34m0 0l-13-13m13 13l13-13M28 70h44' stroke='%23fff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b1220; --card:#121b2d; --line:#1e2a42;
+    --text:#eef3fb; --muted:#9fb0c9; --brand:#229ED9; --brand-2:#1b8fc4;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 50% -10%, #16304d 0%, var(--bg) 55%) no-repeat, var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI", Tahoma, "Noto Kufi Arabic", system-ui, -apple-system, Arial, sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:28px 20px 64px}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .logo{width:56px;height:56px;border-radius:16px;background:var(--brand);display:grid;place-items:center;flex:0 0 auto;box-shadow:0 8px 24px rgba(34,158,217,.28)}
+  .logo svg{width:30px;height:30px}
+  h1{font-size:26px;margin:0;letter-spacing:.2px}
+  .handle{color:var(--muted);font-size:15px;margin-top:-4px}
+  .lead{font-size:18px;color:#dbe6f5;margin:0 0 22px}
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    background:linear-gradient(180deg,var(--brand) 0%, var(--brand-2) 100%);
+    color:#fff;text-decoration:none;font-weight:700;font-size:19px;
+    padding:16px 24px;border-radius:14px;
+    box-shadow:0 10px 26px rgba(34,158,217,.32);
+  }
+  .cta:hover{filter:brightness(1.06)}
+  .cta svg{width:22px;height:22px}
+  .hint{text-align:center;color:var(--muted);font-size:14px;margin-top:10px}
+  section{margin-top:34px}
+  h2{font-size:19px;margin:0 0 12px}
+  ul.features{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  ul.features li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:10px}
+  ul.features .dot{color:var(--brand);font-weight:700}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .steps li::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px;font-weight:700;margin-inline-end:10px}
+  .privacy{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .privacy p{margin:0 0 10px;color:#cddaeb;font-size:15px}
+  .privacy p:last-child{margin-bottom:0}
+  footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center}
+  a{color:var(--brand)}
+  /* ===== ad slots: place Adsterra code inside these divs later ===== */
+  .ad-slot{
+    display:flex;align-items:center;justify-content:center;
+    min-height:96px;margin:26px 0;border:1px dashed #24344f;border-radius:12px;
+    color:#5d6f8c;font-size:13px;background:rgba(255,255,255,.012);
+  }
+  .ad-slot::after{content:"مساحة إعلان";opacity:.55}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= AD SLOT: TOP (above the fold) =================
+       ضع كود Adsterra هنا (banner 728x90 / 320x50).
+       مثال:
+       <script type="text/javascript">
+         atOptions = { 'key': 'XXXX', 'format': 'iframe', 'height': 90, 'width': 728, 'params': {} };
+       </script>
+       <script src="//www.highperformanceformat.com/XXXX/invoke.js"></script>
+  -->
+  <div class="ad-slot" data-ad="top"></div>
+
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/>
+      </svg>
+    </div>
+    <div>
+      <h1>كول حاجة</h1>
+      <div class="handle">@kolhagabot على تليجرام</div>
+    </div>
+  </header>
+
+  <p class="lead">
+    بوت تليجرام بياخد لينك الفيديو من تيك توك أو يوتيوب أو انستجرام أو تويتر،
+    ويرجّعلك الفيديو بأعلى جودة عند المصدر ومن غير أي علامة مائية.
+  </p>
+
+  <a class="cta" href="https://t.me/kolhagabot" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.04 15.47l-.38 5.34c.54 0 .78-.23 1.06-.5l2.55-2.44 5.29 3.87c.97.53 1.66.25 1.92-.9l3.48-16.3.001-.001c.31-1.44-.52-2-1.47-1.65L1.9 10.6c-1.4.55-1.38 1.33-.24 1.68l4.95 1.55 11.5-7.24c.54-.36 1.04-.16.63.2l-9.7 8.68z"/></svg>
+    افتح البوت
+  </a>
+  <div class="hint">مجاني — مش محتاج تسجيل ولا تثبيت أي حاجة.</div>
+
+  <section>
+    <h2>ليه تستخدمه؟</h2>
+    <ul class="features">
+      <li><span class="dot">•</span> أعلى جودة موجودة عند المصدر، من غير ضغط.</li>
+      <li><span class="dot">•</span> من غير علامة مائية ولا إعلانات جوه الملف.</li>
+      <li><span class="dot">•</span> لو الملف أكبر من ٥٠ ميجا، البوت بيبعتلك لينك تحميل مباشر صالح ساعتين.</li>
+    </ul>
+  </section>
+
+  <!-- ================= AD SLOT: MIDDLE (below the features) ================= -->
+  <div class="ad-slot" data-ad="middle"></div>
+
+  <section>
+    <h2>إزاي بيشتغل؟</h2>
+    <ol class="steps">
+      <li>افتح البوت على تليجرام من الزرار اللي فوق.</li>
+      <li>انسخ لينك الفيديو وابعته للبوت.</li>
+      <li>استنى ثواني، وهتلاقي الفيديو أو لينك التحميل جاهز.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>سياسة الخصوصية</h2>
+    <div class="privacy">
+      <p>البوت مش بيطلب منك تسجيل ولا بياخد بيانات حسابك. بيستخدم لينك الفيديو اللي تبعتله عشان ينزّل الملف ويرجّعه لك بس.</p>
+      <p>بنحتفظ بسجل تشغيل محدود (نوع الرابط والوقت) لتحسين الخدمة ومنع الاستخدام المسيء، ومش بنبيع أو نشارك أي بيانات مع طرف تالت.</p>
+      <p>اللينكات المباشرة اللي بيولّدها البوت مؤقتة وبتنتهي تلقائياً. تقدر توقف استخدام البوت في أي وقت وتمسح المحادثة من عندك.</p>
+    </div>
+  </section>
+
+  <!-- ================= AD SLOT: BOTTOM (below the privacy policy) ================= -->
+  <div class="ad-slot" data-ad="bottom"></div>
+
+  <footer>
+    كول حاجة — بوت تحميل فيديوهات على تليجرام · <a href="https://t.me/kolhagabot" rel="noopener">@kolhagabot</a>
+  </footer>
+</div>
+</body>
+</html>
